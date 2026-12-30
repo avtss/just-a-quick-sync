@@ -11,10 +11,17 @@ try{
  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
  await page.addInitScript(()=>{window.AudioContext=class extends AudioContext{constructor(){super();window.audioCheck=this}}})
  console.log(url)
- assert.equal((await page.goto(url)).status(),200)
+ async function openGame(target){
+   assert.equal((await page.goto(target,{timeout:60000})).status(),200)
+   if(new URL(target).hostname==='rawcdn.githack.com'){
+     const confirm=page.getByRole('button',{name:'Open the page'})
+     if(await confirm.isVisible())await confirm.click()
+   }
+ }
+ await openGame(url)
  await page.getByText(/Start Shift/).waitFor()
  for(const path of ['preview.jpg','favicon.svg','THREE-LICENSE.txt']){
- const response=await page.request.get(url+path)
+ const response=await page.request.get(new URL(path,url).href)
  assert.equal(response.status(),200)
  console.log(path,response.headers()['content-type'])
  }
@@ -24,11 +31,11 @@ try{
  console.log('WebGL 2, audio and pointer lock OK')
  await page.keyboard.press('e')
  await page.getByText('Complete',{exact:true}).waitFor()
- await page.goto(url+'?cinematic=1')
+ await openGame(url+'?cinematic=1')
  await page.waitForFunction(()=>window.game?.camera)
  await page.keyboard.press('7')
  await page.waitForFunction(()=>window.game.s.night)
- await page.goto(url+'?trailer=1')
+ await openGame(url+'?trailer=1')
  await page.getByText(/One last ticket/).waitFor()
  await page.mouse.click(100,100)
  await page.waitForFunction(()=>window.audioCheck?.state==='running')

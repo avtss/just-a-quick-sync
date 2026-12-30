@@ -2,7 +2,9 @@
 
 *The meeting has no scheduled end time.*
 
-[![Play in browser](docs/images/play.svg)](https://avtss.github.io/just-a-quick-sync/) &nbsp; [Watch the 25-second trailer](https://avtss.github.io/just-a-quick-sync/?trailer=1)
+[![Play in browser](docs/images/play.svg)](https://rawcdn.githack.com/avtss/just-a-quick-sync/rc1/index.html) &nbsp; [Watch the 25-second trailer](https://rawcdn.githack.com/avtss/just-a-quick-sync/rc1/index.html?trailer=1)
+
+On your first visit, choose **Open the page** on the CDN confirmation screen. The play link points to the pinned RC1 release.
 
 It's Friday, 17:55. You're a systems analyst at Taskwell, one ticket away from the weekend. Then the requirements change, your manager calls, and the office lights go out.
 

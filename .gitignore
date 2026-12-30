@@ -4,6 +4,7 @@ dist/
 .cache/
 .npm-cache/
 .vite/
+.vercel/
 coverage/
 *.log
 *.tmp
